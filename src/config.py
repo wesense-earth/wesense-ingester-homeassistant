@@ -227,8 +227,8 @@ def load_config(config_path: Optional[str] = None) -> Config:
     mqtt = MQTTConfig(
         broker=os.environ.get("LOCAL_MQTT_BROKER", mqtt_config.get("broker", "localhost")),
         port=int(os.environ.get("LOCAL_MQTT_PORT", mqtt_config.get("port", 1883))),
-        username=mqtt_config.get("username"),
-        password=mqtt_config.get("password"),
+        username=os.environ.get("MQTT_USERNAME", mqtt_config.get("username")),
+        password=os.environ.get("MQTT_PASSWORD", mqtt_config.get("password")),
         client_id=mqtt_config.get("client_id", "ingester-homeassistant-output"),
         topic_prefix=mqtt_config.get("topic_prefix", "wesense/decoded"),
     )
