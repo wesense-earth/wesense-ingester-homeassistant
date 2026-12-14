@@ -8,7 +8,7 @@ websockets>=17.4
 paho-mqtt>=2.2.0
 
 # ClickHouse (pinned to match meshtastic ingester)
-clickhouse-connect==1.13.0
+clickhouse-connect==1.14.0
 
 # Configuration
 pyyaml>=6.0.4
